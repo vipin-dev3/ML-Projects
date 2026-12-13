@@ -1,0 +1,71 @@
+{
+  "topic": "KNN",
+  "status": "verified",
+  "primary_metric": {
+    "label": "Test Accuracy (Scaled K=5)",
+    "value": 1.0,
+    "unit": "ratio"
+  },
+  "secondary_metrics": {
+    "Unscaled Test Accuracy": 1.0,
+    "Best CV Accuracy": 1.0,
+    "Dataset Rows": 80,
+    "K Neighbors": 5
+  },
+  "dataset": "data/fruit_classification.csv",
+  "confusion_matrix": [
+    [
+      10,
+      0
+    ],
+    [
+      0,
+      10
+    ]
+  ],
+  "mystery_query": {
+    "weight_grams": 145.0,
+    "length_cm": 8.5,
+    "apple_votes": 5,
+    "banana_votes": 0,
+    "prediction": "Apple",
+    "mean_neighbor_distance_z": 0.0908
+  },
+  "k_sweep": [
+    {
+      "k": 1,
+      "cv_accuracy": 1.0
+    },
+    {
+      "k": 3,
+      "cv_accuracy": 1.0
+    },
+    {
+      "k": 5,
+      "cv_accuracy": 1.0
+    },
+    {
+      "k": 7,
+      "cv_accuracy": 1.0
+    },
+    {
+      "k": 9,
+      "cv_accuracy": 1.0
+    },
+    {
+      "k": 11,
+      "cv_accuracy": 1.0
+    },
+    {
+      "k": 13,
+      "cv_accuracy": 1.0
+    },
+    {
+      "k": 15,
+      "cv_accuracy": 1.0
+    }
+  ],
+  "charts": [
+    "outputs/knn_decision_boundary.png"
+  ]
+}

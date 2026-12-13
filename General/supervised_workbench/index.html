@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supervised ML Workbench — Regression &amp; Classification Reference</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="brand" href="#overview">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 17 9 11 13 15 21 7"></polyline>
+            <polyline points="15 7 21 7 21 13"></polyline>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">Supervised ML Workbench</span>
+          <span class="brand-subtitle">Regression &amp; Classification Reference</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="topbar-search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input id="searchInput" type="search" placeholder="Filter algorithms, formulas, or notes..." aria-label="Filter content" />
+      <span class="kbd-hint">/</span>
+    </div>
+
+    <div class="topbar-actions">
+      <span class="server-pill" id="serverPill" title="Server connection status">
+        <span class="status-dot"></span>
+        <span id="serverStatusText">Checking host...</span>
+      </span>
+      <button class="btn btn-teal" id="runPipelineBtn" type="button" title="Execute supervised_learning_lab.py on localhost">
+        <svg id="runIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <span id="runBtnText">Run Python</span>
+      </button>
+      <a class="btn" href="NOTES.md" download="Supervised_ML_Reference_Notes.md">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Notes
+      </a>
+      <button class="btn" id="printBtn" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print
+      </button>
+      <button class="btn btn-primary" id="themeToggle" type="button" aria-label="Toggle color theme">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="nav-group">
+        <div class="nav-group-label">Foundations</div>
+        <a class="nav-link active" href="#overview"><span>Overview &amp; Metrics</span><span class="nav-index">00</span></a>
+        <a class="nav-link" href="#pillars"><span>Regression vs. Classification</span><span class="nav-index">01</span></a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-label">Interactive Models</div>
+        <a class="nav-link" href="#linear-regression"><span>Linear Regression</span><span class="nav-pill">Reg</span></a>
+        <a class="nav-link" href="#logistic-regression"><span>Logistic Regression</span><span class="nav-pill">Clf</span></a>
+        <a class="nav-link" href="#knn"><span>K-Nearest Neighbors</span><span class="nav-pill">Clf</span></a>
+        <a class="nav-link" href="#decision-tree"><span>Decision Tree</span><span class="nav-pill">Both</span></a>
+        <a class="nav-link" href="#random-forest"><span>Random Forest</span><span class="nav-pill">Both</span></a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-label">Study &amp; Reference</div>
+        <a class="nav-link" href="#cheat-sheet"><span>Algorithm Cheat Sheet</span><span class="nav-index">07</span></a>
+        <a class="nav-link" href="#notes-reference"><span>Technical Study Notes</span><span class="nav-index">08</span></a>
+        <a class="nav-link" href="#knowledge-check"><span>Self-Check Quiz</span><span class="nav-index">09</span></a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- Hero / Overview -->
+      <section class="hero searchable-section" id="overview" data-keywords="supervised learning overview metrics execution python scikit-learn">
+        <span class="hero-eyebrow">Live Localhost Workbench + Static Reference</span>
+        <h1>Supervised Machine Learning: Regression &amp; Classification</h1>
+        <p>
+          Interactive model laboratory and engineering reference backed by scikit-learn
+          (<code>supervised_learning_lab.py</code>). Inspect datasets, execute the Python pipeline from the toolbar,
+          explore decision boundaries live, and consult technical study notes.
+        </p>
+
+        <div class="pipeline-strip" aria-label="Supervised learning pipeline stages">
+          <span class="pipe-step"><span class="pipe-num">01</span> Features (X) &amp; Target (y)</span>
+          <span class="pipe-arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </span>
+          <span class="pipe-step"><span class="pipe-num">02</span> Train / Test Split</span>
+          <span class="pipe-arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </span>
+          <span class="pipe-step"><span class="pipe-num">03</span> Fit &amp; Scale</span>
+          <span class="pipe-arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </span>
+          <span class="pipe-step"><span class="pipe-num">04</span> Evaluate Metrics</span>
+          <span class="pipe-arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </span>
+          <span class="pipe-step"><span class="pipe-num">05</span> Interactive Inference</span>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid">
+          <div class="kpi-card">
+            <div class="kpi-label">Linear Regression R2</div>
+            <div class="kpi-value" id="kpiLinearR2">--</div>
+            <div class="kpi-note" id="kpiLinearMae">MAE: -- marks</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Logistic Accuracy</div>
+            <div class="kpi-value" id="kpiLogisticAcc">--</div>
+            <div class="kpi-note" id="kpiLogisticBoundary">Boundary: -- hrs</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">KNN Accuracy (K=5)</div>
+            <div class="kpi-value" id="kpiKnnAcc">--</div>
+            <div class="kpi-note">StandardScaler enabled</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Decision Tree (Loan)</div>
+            <div class="kpi-value" id="kpiTreeAcc">--</div>
+            <div class="kpi-note">max_depth = 3 (Gini)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Random Forest (100 Trees)</div>
+            <div class="kpi-value" id="kpiRfAcc">--</div>
+            <div class="kpi-note" id="kpiSingleTreeNote">vs Single Tree: --</div>
+          </div>
+        </div>
+
+        <details class="console-drawer is-hidden" id="consoleDrawer">
+          <summary id="consoleSummary">Python Execution Console Log</summary>
+          <pre id="consoleOutput"></pre>
+        </details>
+      </section>
+
+      <!-- Two Pillars -->
+      <section class="section searchable-section" id="pillars" data-keywords="regression classification supervised features target labels mae rmse accuracy">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Section 01 — Core Paradigm</div>
+            <h2>Regression vs. Classification</h2>
+            <p class="section-desc">Supervised learning maps labeled historical features (X) to a known target output (y).</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Regression</th>
+                <th>Classification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Predicted Output</strong></td>
+                <td>Continuous numerical quantity</td>
+                <td>Discrete category, class label, or probability</td>
+              </tr>
+              <tr>
+                <td><strong>Core Question</strong></td>
+                <td>"How much?" or "How many?"</td>
+                <td>"Which category?" or "Yes or No?"</td>
+              </tr>
+              <tr>
+                <td><strong>Lab Examples</strong></td>
+                <td>Exam Score (0–100), House Price ($k), Car Resale Value ($k)</td>
+                <td>Pass/Fail, Apple vs. Banana, Loan Approval, Heart Risk</td>
+              </tr>
+              <tr>
+                <td><strong>Evaluation Metrics</strong></td>
+                <td>MAE, MSE, RMSE, R-squared (R2)</td>
+                <td>Accuracy, Precision, Recall, F1, Confusion Matrix</td>
+              </tr>
+              <tr>
+                <td><strong>Algorithms Covered</strong></td>
+                <td>Linear Regression, Decision Tree Regressor, Random Forest Regressor</td>
+                <td>Logistic Regression, KNN, Decision Tree Classifier, Random Forest Classifier</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 1. Linear Regression -->
+      <section class="section searchable-section" id="linear-regression" data-keywords="linear regression ols slope intercept residuals mae rmse r2 exam score hours">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Algorithm 01 — Continuous Prediction</div>
+            <h2>Linear Regression</h2>
+            <p class="section-desc">Fits a line of best fit y = m*x + c by minimizing the sum of squared vertical residuals.</p>
+          </div>
+          <span class="badge badge-regression">Regression</span>
+        </div>
+
+        <div class="tabs" data-tabs="lin">
+          <button class="tab-btn active" type="button" data-tab="lin-lab">Interactive Lab</button>
+          <button class="tab-btn" type="button" data-tab="lin-data">Dataset Table</button>
+          <button class="tab-btn" type="button" data-tab="lin-chart">Python Output Chart</button>
+          <button class="tab-btn" type="button" data-tab="lin-code">Python Code</button>
+        </div>
+
+        <div class="tab-panel active" id="lin-lab">
+          <div class="lab-grid">
+            <div class="canvas-card">
+              <canvas id="linearCanvas" width="680" height="400"></canvas>
+              <div class="canvas-caption">
+                <span>Click on the plot to add custom study-hour observations and refit OLS live.</span>
+                <button class="btn" id="linResetBtn" type="button">Reset Dataset</button>
+              </div>
+            </div>
+            <div class="controls-card">
+              <div class="control-group">
+                <label for="linHoursSlider">Query Study Hours (x) <span class="mono" id="linHoursVal">6.5 hrs</span></label>
+                <input id="linHoursSlider" type="range" min="0.5" max="11.0" step="0.1" value="6.5" />
+              </div>
+
+              <label class="checkbox-row">
+                <input id="linShowResiduals" type="checkbox" checked />
+                Show vertical residual error lines
+              </label>
+
+              <label class="checkbox-row">
+                <input id="linManualMode" type="checkbox" />
+                Manual slope &amp; intercept override
+              </label>
+
+              <div id="linManualControls" class="is-hidden">
+                <div class="control-group">
+                  <label for="linSlopeSlider">Slope (m) <span class="mono" id="linSlopeVal">6.28</span></label>
+                  <input id="linSlopeSlider" type="range" min="0" max="12" step="0.1" value="6.28" />
+                </div>
+                <div class="control-group">
+                  <label for="linInterceptSlider">Intercept (c) <span class="mono" id="linInterceptVal">30.4</span></label>
+                  <input id="linInterceptSlider" type="range" min="0" max="60" step="0.5" value="30.4" />
+                </div>
+              </div>
+
+              <div class="readout-box">
+                <div class="readout-row"><span>Learned Equation</span><span class="readout-val" id="linEquation">--</span></div>
+                <div class="readout-row"><span>Predicted Score</span><span class="readout-val status-pass" id="linPredScore">--</span></div>
+                <div class="readout-row"><span>MAE (All Points)</span><span class="readout-val" id="linMaeOut">--</span></div>
+                <div class="readout-row"><span>RMSE (All Points)</span><span class="readout-val" id="linRmseOut">--</span></div>
+                <div class="readout-row"><span>R-squared (R2)</span><span class="readout-val" id="linR2Out">--</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="lin-data">
+          <div class="table-wrap dataset-scroll" id="linDataTable"></div>
+        </div>
+
+        <div class="tab-panel" id="lin-chart">
+          <figure class="chart-figure">
+            <img class="zoomable-chart" src="assets/charts/01_linear_regression.png" alt="Linear Regression Matplotlib output" />
+            <figcaption>
+              <span>Generated by supervised_learning_lab.py using scikit-learn LinearRegression (75/25 split).</span>
+              <span>Click figure to zoom</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="tab-panel" id="lin-code">
+          <div class="code-wrap">
+            <div class="code-header">
+              <span>linear_regression.py</span>
+              <button class="copy-btn" type="button" data-copy="code-lin">Copy</button>
+            </div>
+            <pre id="code-lin">X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
+linear_model = LinearRegression()
+linear_model.fit(X_train, y_train)
+
+slope = linear_model.coef_[0]
+intercept = linear_model.intercept_
+predicted_score = linear_model.predict(pd.DataFrame({'Hours_Studied': [6.5]}))[0]
+
+mae = mean_absolute_error(y_test, linear_model.predict(X_test))
+r2 = r2_score(y_test, linear_model.predict(X_test))</pre>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="info-box">
+            <h3>Core Formula &amp; Interpretation</h3>
+            <div class="formula-box">y = m * x + c</div>
+            <p>Slope <strong>m</strong> is the score gain per additional hour studied. Intercept <strong>c</strong> is the baseline score when x = 0.</p>
+          </div>
+          <div class="info-box">
+            <h3>When to Use &amp; Watch-Outs</h3>
+            <ul>
+              <li>Ideal when features and targets follow an approximately linear trend.</li>
+              <li>Sensitive to extreme outliers (squared error amplifies large deviations).</li>
+              <li>Cannot fit non-linear curves without polynomial or spline features.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Logistic Regression -->
+      <section class="section searchable-section" id="logistic-regression" data-keywords="logistic regression sigmoid probability threshold confusion matrix classification pass fail">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Algorithm 02 — Binary Probability Classification</div>
+            <h2>Logistic Regression</h2>
+            <p class="section-desc">Applies the Sigmoid S-curve to map linear scores into calibrated probabilities between 0 and 1.</p>
+          </div>
+          <span class="badge badge-classification">Classification</span>
+        </div>
+
+        <div class="tabs" data-tabs="log">
+          <button class="tab-btn active" type="button" data-tab="log-lab">Interactive Lab</button>
+          <button class="tab-btn" type="button" data-tab="log-data">Dataset Table</button>
+          <button class="tab-btn" type="button" data-tab="log-chart">Python Output Chart</button>
+          <button class="tab-btn" type="button" data-tab="log-code">Python Code</button>
+        </div>
+
+        <div class="tab-panel active" id="log-lab">
+          <div class="lab-grid">
+            <div class="canvas-card">
+              <canvas id="logisticCanvas" width="680" height="400"></canvas>
+              <div class="canvas-caption">
+                <span>Adjust the probability threshold to inspect how precision, recall, and the confusion matrix shift.</span>
+              </div>
+            </div>
+            <div class="controls-card">
+              <div class="control-group">
+                <label for="logHoursSlider">Query Study Hours <span class="mono" id="logHoursVal">3.7 hrs</span></label>
+                <input id="logHoursSlider" type="range" min="0.0" max="10.0" step="0.1" value="3.7" />
+              </div>
+
+              <div class="control-group">
+                <label for="logThreshSlider">Decision Threshold <span class="mono" id="logThreshVal">0.50</span></label>
+                <input id="logThreshSlider" type="range" min="0.10" max="0.90" step="0.05" value="0.50" />
+              </div>
+
+              <div class="readout-box">
+                <div class="readout-row"><span>Pass Probability P(y=1)</span><span class="readout-val" id="logProbOut">--</span></div>
+                <div class="readout-row"><span>Predicted Verdict</span><span class="readout-val" id="logVerdictOut">--</span></div>
+                <div class="readout-row"><span>Boundary Hours</span><span class="readout-val" id="logBoundaryOut">--</span></div>
+                <div class="readout-row"><span>Dataset Accuracy</span><span class="readout-val" id="logAccOut">--</span></div>
+              </div>
+
+              <div>
+                <div class="kpi-label">Live Confusion Matrix (All 20 Samples)</div>
+                <div class="cm-grid">
+                  <div class="cm-cell good"><div class="cm-num" id="cmTN">-</div><div class="cm-lbl">TN (Fail)</div></div>
+                  <div class="cm-cell err"><div class="cm-num" id="cmFP">-</div><div class="cm-lbl">FP (False Pass)</div></div>
+                  <div class="cm-cell err"><div class="cm-num" id="cmFN">-</div><div class="cm-lbl">FN (False Fail)</div></div>
+                  <div class="cm-cell good"><div class="cm-num" id="cmTP">-</div><div class="cm-lbl">TP (Pass)</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="log-data">
+          <div class="table-wrap dataset-scroll" id="logDataTable"></div>
+        </div>
+
+        <div class="tab-panel" id="log-chart">
+          <figure class="chart-figure">
+            <img class="zoomable-chart" src="assets/charts/02_logistic_regression.png" alt="Logistic Regression S-Curve and Confusion Matrix" />
+            <figcaption>
+              <span>Sigmoid probability curve and test-split confusion matrix produced by supervised_learning_lab.py.</span>
+              <span>Click figure to zoom</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="tab-panel" id="log-code">
+          <div class="code-wrap">
+            <div class="code-header">
+              <span>logistic_regression.py</span>
+              <button class="copy-btn" type="button" data-copy="code-log">Copy</button>
+            </div>
+            <pre id="code-log">logistic_model = LogisticRegression()
+logistic_model.fit(X_train, y_train)
+
+test_students = pd.DataFrame({'Hours_Studied': [2.0, 3.7, 6.0]})
+probs = logistic_model.predict_proba(test_students)[:, 1]
+preds = logistic_model.predict(test_students)
+
+cm = confusion_matrix(y_test, logistic_model.predict(X_test))</pre>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="info-box">
+            <h3>Sigmoid Function</h3>
+            <div class="formula-box">sigma(z) = 1 / (1 + exp(-z)),  z = w*x + b</div>
+            <p>Outputs remain strictly inside (0, 1), enabling probability calibration and custom risk thresholds.</p>
+          </div>
+          <div class="info-box">
+            <h3>Threshold Tuning</h3>
+            <p>Lowering the threshold below 0.50 increases Recall (catches more positives) at the cost of more False Positives; raising it increases Precision.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. K-Nearest Neighbors -->
+      <section class="section searchable-section" id="knn" data-keywords="knn k-nearest neighbors euclidean distance standardscaler scaling lazy learner apple banana">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Algorithm 03 — Distance-Based Voting</div>
+            <h2>K-Nearest Neighbors (KNN)</h2>
+            <p class="section-desc">Classifies new observations by finding the K closest standardized neighbors and holding a majority vote.</p>
+          </div>
+          <span class="badge badge-classification">Classification</span>
+        </div>
+
+        <div class="tabs" data-tabs="knn">
+          <button class="tab-btn active" type="button" data-tab="knn-lab">Interactive Lab</button>
+          <button class="tab-btn" type="button" data-tab="knn-data">Dataset Table</button>
+          <button class="tab-btn" type="button" data-tab="knn-chart">Python Output Chart</button>
+          <button class="tab-btn" type="button" data-tab="knn-code">Python Code</button>
+        </div>
+
+        <div class="tab-panel active" id="knn-lab">
+          <div class="lab-grid">
+            <div class="canvas-card">
+              <canvas id="knnCanvas" width="680" height="400"></canvas>
+              <div class="canvas-caption">
+                <span>Click anywhere on the scatter plot or drag sliders to inspect the K nearest neighbor links.</span>
+              </div>
+            </div>
+            <div class="controls-card">
+              <div class="control-group">
+                <label for="knnKSlider">Neighbors (K) <span class="mono" id="knnKVal">5</span></label>
+                <input id="knnKSlider" type="range" min="1" max="11" step="2" value="5" />
+              </div>
+
+              <div class="control-group">
+                <label for="knnWeightSlider">Query Weight (g) <span class="mono" id="knnWeightVal">145 g</span></label>
+                <input id="knnWeightSlider" type="range" min="95" max="175" step="1" value="145" />
+              </div>
+
+              <div class="control-group">
+                <label for="knnLengthSlider">Query Length (cm) <span class="mono" id="knnLengthVal">8.5 cm</span></label>
+                <input id="knnLengthSlider" type="range" min="5.5" max="22.0" step="0.5" value="8.5" />
+              </div>
+
+              <label class="checkbox-row">
+                <input id="knnScaleToggle" type="checkbox" checked />
+                Use StandardScaler (recommended)
+              </label>
+
+              <div class="readout-box">
+                <div class="readout-row"><span>Apple Votes</span><span class="readout-val" id="knnAppleVotes">--</span></div>
+                <div class="readout-row"><span>Banana Votes</span><span class="readout-val" id="knnBananaVotes">--</span></div>
+                <div class="readout-row"><span>Predicted Class</span><span class="readout-val status-pass" id="knnPredClass">--</span></div>
+                <div class="readout-row"><span>Python Test Accuracy</span><span class="readout-val" id="knnPyAcc">--</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="knn-data">
+          <div class="table-wrap dataset-scroll" id="knnDataTable"></div>
+        </div>
+
+        <div class="tab-panel" id="knn-chart">
+          <figure class="chart-figure">
+            <img class="zoomable-chart" src="assets/charts/03_knn_classification.png" alt="KNN Decision Regions and Neighbors" />
+            <figcaption>
+              <span>KNN decision regions (K=5) with StandardScaler and neighbor connectors from supervised_learning_lab.py.</span>
+              <span>Click figure to zoom</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="tab-panel" id="knn-code">
+          <div class="code-wrap">
+            <div class="code-header">
+              <span>knn_classifier.py</span>
+              <button class="copy-btn" type="button" data-copy="code-knn">Copy</button>
+            </div>
+            <pre id="code-knn">scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+knn_model = KNeighborsClassifier(n_neighbors=5)
+knn_model.fit(X_train_scaled, y_train)
+
+mystery_scaled = scaler.transform(pd.DataFrame({'Weight_grams': [145.0], 'Length_cm': [8.5]}))
+pred_class = knn_model.predict(mystery_scaled)[0]</pre>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="info-box">
+            <h3>Why Feature Scaling Is Mandatory</h3>
+            <p>Unscaled Weight spans ~70g while Length spans ~15cm. Without <code>StandardScaler</code>, Euclidean distance treats 1g of weight identically to 1cm of length, distorting neighbor selection.</p>
+          </div>
+          <div class="info-box">
+            <h3>Choosing K</h3>
+            <p>Toggle StandardScaler off in the interactive lab above and place a point between clusters to observe how unscaled axes shift which neighbors win the vote.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Decision Tree -->
+      <section class="section searchable-section" id="decision-tree" data-keywords="decision tree gini max_depth root leaf loan approval house price flowchart">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Algorithm 04 — Rule-Based Flowchart</div>
+            <h2>Decision Tree (Classifier &amp; Regressor)</h2>
+            <p class="section-desc">Partitions data via sequential binary threshold splits, yielding transparent, auditable rules.</p>
+          </div>
+          <span class="badge badge-hybrid">Classifier + Regressor</span>
+        </div>
+
+        <div class="tabs" data-tabs="dt">
+          <button class="tab-btn active" type="button" data-tab="dt-lab">Interactive Path Tracer</button>
+          <button class="tab-btn" type="button" data-tab="dt-data">Dataset Sample</button>
+          <button class="tab-btn" type="button" data-tab="dt-chart">Python Output Chart</button>
+          <button class="tab-btn" type="button" data-tab="dt-code">Python Code</button>
+        </div>
+
+        <div class="tab-panel active" id="dt-lab">
+          <div class="lab-grid">
+            <div class="canvas-card">
+              <svg id="treeSvg" viewBox="0 0 700 380" role="img" aria-label="Decision Tree Path Visualizer"></svg>
+              <div class="canvas-caption">
+                <span>Highlighted nodes show the exact path traversed in the scikit-learn tree (max_depth=3).</span>
+              </div>
+            </div>
+            <div class="controls-card">
+              <div class="control-group">
+                <label for="dtCreditSlider">Credit Score <span class="mono" id="dtCreditVal">720</span></label>
+                <input id="dtCreditSlider" type="range" min="500" max="850" step="5" value="720" />
+              </div>
+
+              <div class="control-group">
+                <label for="dtIncomeSlider">Annual Income ($k) <span class="mono" id="dtIncomeVal">$60k</span></label>
+                <input id="dtIncomeSlider" type="range" min="25" max="120" step="1" value="60" />
+              </div>
+
+              <label class="checkbox-row">
+                <input id="dtDebtCheck" type="checkbox" />
+                Has Existing Loan Debt (1 = Yes)
+              </label>
+
+              <div class="readout-box">
+                <div class="readout-row"><span>Loan Decision</span><span class="readout-val" id="dtVerdictOut">--</span></div>
+                <div class="readout-row"><span>Leaf Node Samples</span><span class="readout-val" id="dtSamplesOut">--</span></div>
+                <div class="readout-row"><span>Leaf Gini Impurity</span><span class="readout-val" id="dtGiniOut">--</span></div>
+                <div class="readout-row"><span>Python Test Accuracy</span><span class="readout-val" id="dtAccOut">--</span></div>
+                <div class="readout-row"><span>Regressor (1,700 sqft)</span><span class="readout-val" id="dtRegOut">--</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="dt-data">
+          <div class="table-wrap dataset-scroll" id="dtDataTable"></div>
+        </div>
+
+        <div class="tab-panel" id="dt-chart">
+          <figure class="chart-figure">
+            <img class="zoomable-chart" src="assets/charts/04_decision_tree.png" alt="Decision Tree Loan Approval Flowchart" />
+            <figcaption>
+              <span>Trained DecisionTreeClassifier (max_depth=3, criterion='gini') from supervised_learning_lab.py.</span>
+              <span>Click figure to zoom</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="tab-panel" id="dt-code">
+          <div class="code-wrap">
+            <div class="code-header">
+              <span>decision_tree.py</span>
+              <button class="copy-btn" type="button" data-copy="code-dt">Copy</button>
+            </div>
+            <pre id="code-dt">tree_clf = DecisionTreeClassifier(max_depth=3, criterion='gini', random_state=42)
+tree_clf.fit(X_tr, y_tr)
+
+# Regression tree on continuous house prices
+tree_reg = DecisionTreeRegressor(max_depth=2, random_state=42)
+tree_reg.fit(sqft, price_k)
+predicted_price_k = tree_reg.predict([[1700]])[0]</pre>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="info-box">
+            <h3>Gini Impurity &amp; Pruning</h3>
+            <div class="formula-box">G = 1 - sum(p_k^2)</div>
+            <p>Limiting <code>max_depth=3</code> prevents the tree from memorizing individual noise points while keeping business rules human-readable.</p>
+          </div>
+          <div class="info-box">
+            <h3>Extracted Tree Rules</h3>
+            <pre id="dtRulesText" style="background:var(--bg-surface);color:var(--text-primary);border-radius:6px;border:1px solid var(--border-color);padding:10px;font-size:0.76rem;"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Random Forest -->
+      <section class="section searchable-section" id="random-forest" data-keywords="random forest ensemble bagging feature importance heart risk car resale">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Algorithm 05 — Ensemble Wisdom</div>
+            <h2>Random Forest</h2>
+            <p class="section-desc">Aggregates 100 decorrelated Decision Trees trained on bootstrap samples and random feature subsets.</p>
+          </div>
+          <span class="badge badge-hybrid">Classifier + Regressor</span>
+        </div>
+
+        <div class="tabs" data-tabs="rf">
+          <button class="tab-btn active" type="button" data-tab="rf-lab">Interactive Risk Simulator</button>
+          <button class="tab-btn" type="button" data-tab="rf-data">Dataset Sample</button>
+          <button class="tab-btn" type="button" data-tab="rf-chart">Python Output Chart</button>
+          <button class="tab-btn" type="button" data-tab="rf-code">Python Code</button>
+        </div>
+
+        <div class="tab-panel active" id="rf-lab">
+          <div class="lab-grid">
+            <div class="controls-card" style="background:var(--bg-subtle);">
+              <h3 style="margin:0 0 6px;font-size:0.96rem;">Feature Importance (100-Tree Heart Risk Model)</h3>
+              <p style="margin:0 0 12px;font-size:0.82rem;color:var(--text-secondary);">Computed directly from impurity reductions across all trees in <code>supervised_learning_lab.py</code>.</p>
+              <div id="rfImportanceBars"></div>
+
+              <div class="readout-box" style="margin-top:8px;">
+                <div class="readout-row"><span>Single Decision Tree Accuracy</span><span class="readout-val" id="rfSingleAcc">--</span></div>
+                <div class="readout-row"><span>100-Tree Random Forest Accuracy</span><span class="readout-val status-pass" id="rfEnsembleAcc">--</span></div>
+                <div class="readout-row"><span>Car Resale Regressor (3y, 30k mi, 160hp)</span><span class="readout-val" id="rfCarPrice">--</span></div>
+              </div>
+            </div>
+
+            <div class="controls-card">
+              <h3 style="margin:0 0 4px;font-size:0.96rem;">Patient Risk Profile Simulator</h3>
+              <div class="control-group">
+                <label for="rfAgeSlider">Age <span class="mono" id="rfAgeVal">58 yrs</span></label>
+                <input id="rfAgeSlider" type="range" min="25" max="75" step="1" value="58" />
+              </div>
+              <div class="control-group">
+                <label for="rfCholSlider">Cholesterol <span class="mono" id="rfCholVal">260 mg/dL</span></label>
+                <input id="rfCholSlider" type="range" min="150" max="320" step="2" value="260" />
+              </div>
+              <div class="control-group">
+                <label for="rfBpSlider">Blood Pressure <span class="mono" id="rfBpVal">145 mmHg</span></label>
+                <input id="rfBpSlider" type="range" min="90" max="180" step="1" value="145" />
+              </div>
+              <div class="control-group">
+                <label for="rfBmiSlider">BMI <span class="mono" id="rfBmiVal">31.5</span></label>
+                <input id="rfBmiSlider" type="range" min="18.5" max="38.0" step="0.5" value="31.5" />
+              </div>
+
+              <div class="readout-box">
+                <div class="readout-row"><span>Composite Risk Score</span><span class="readout-val" id="rfRiskScore">--</span></div>
+                <div class="readout-row"><span>Simulated Forest Vote</span><span class="readout-val" id="rfVoteSplit">--</span></div>
+                <div class="readout-row"><span>Estimated Diagnosis</span><span class="readout-val" id="rfDiagnosis">--</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="rf-data">
+          <div class="table-wrap dataset-scroll" id="rfDataTable"></div>
+        </div>
+
+        <div class="tab-panel" id="rf-chart">
+          <figure class="chart-figure">
+            <img class="zoomable-chart" src="assets/charts/05_random_forest.png" alt="Random Forest Accuracy and Feature Importance" />
+            <figcaption>
+              <span>Single Tree vs. 100-Tree Random Forest accuracy and feature importance rankings from supervised_learning_lab.py.</span>
+              <span>Click figure to zoom</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="tab-panel" id="rf-code">
+          <div class="code-wrap">
+            <div class="code-header">
+              <span>random_forest.py</span>
+              <button class="copy-btn" type="button" data-copy="code-rf">Copy</button>
+            </div>
+            <pre id="code-rf">rf_model = RandomForestClassifier(n_estimators=100, max_depth=5, random_state=42)
+rf_model.fit(X_tr, y_tr)
+
+votes = rf_model.predict_proba(new_patient)[0]
+importances = pd.Series(rf_model.feature_importances_, index=X_health.columns)</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Cheat Sheet -->
+      <section class="section searchable-section" id="cheat-sheet" data-keywords="cheat sheet summary comparison scaling hyperparameters when to use">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Section 07 — Quick Reference</div>
+            <h2>Algorithm Selection Cheat Sheet</h2>
+            <p class="section-desc">Compare model assumptions, preprocessing needs, and common trade-offs before picking a baseline.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Algorithm</th>
+                <th>Task Type</th>
+                <th>Scaling Required?</th>
+                <th>Best Used When</th>
+                <th>Primary Risk</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Linear Regression</strong></td>
+                <td>Regression</td>
+                <td>Optional (needed for L1/L2)</td>
+                <td>Target grows/declines linearly; interpretable slope needed</td>
+                <td>Outliers and non-linear curvature</td>
+              </tr>
+              <tr>
+                <td><strong>Logistic Regression</strong></td>
+                <td>Classification</td>
+                <td>Recommended</td>
+                <td>Fast binary baseline requiring calibrated probabilities</td>
+                <td>Assumes linear boundary between classes</td>
+              </tr>
+              <tr>
+                <td><strong>K-Nearest Neighbors</strong></td>
+                <td>Both (mostly Clf)</td>
+                <td><strong>Mandatory</strong></td>
+                <td>Small/medium datasets with local spatial clusters</td>
+                <td>Slow inference at scale; fails without scaling</td>
+              </tr>
+              <tr>
+                <td><strong>Decision Tree</strong></td>
+                <td>Both</td>
+                <td>No</td>
+                <td>Stakeholders require an explicit, auditable rule tree</td>
+                <td>High variance and overfitting if depth is uncapped</td>
+              </tr>
+              <tr>
+                <td><strong>Random Forest</strong></td>
+                <td>Both</td>
+                <td>No</td>
+                <td>Tabular datasets requiring high accuracy out of the box</td>
+                <td>Heavier memory footprint; less transparent than 1 tree</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 7. Study Notes Reference -->
+      <section class="section searchable-section" id="notes-reference" data-keywords="notes formulas glossary data leakage train test split precision recall f1 gini">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Section 08 — Study Notes</div>
+            <h2>Technical Reference Notes</h2>
+            <p class="section-desc">Concise formulas, preprocessing safeguards, and evaluation rules from <code>NOTES.md</code>.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="info-box">
+            <h3>1. Preventing Data Leakage</h3>
+            <ul>
+              <li>Always call <code>train_test_split</code> <strong>before</strong> fitting any scaler, imputer, or selector.</li>
+              <li>Run <code>scaler.fit_transform(X_train)</code> on training data, then only <code>scaler.transform(X_test)</code> on test/new inputs.</li>
+              <li>Pass DataFrames with matching column names during <code>.predict()</code> to avoid scikit-learn feature-name warnings.</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h3>2. Regression Error Metrics</h3>
+            <ul>
+              <li><strong>MAE:</strong> Average absolute error in original target units; robust to outliers.</li>
+              <li><strong>RMSE:</strong> Square root of average squared error; penalizes large misses strongly.</li>
+              <li><strong>R2 Score:</strong> Fraction of variance explained (1.0 = perfect fit, 0.0 = mean baseline).</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h3>3. Classification Metrics</h3>
+            <ul>
+              <li><strong>Accuracy:</strong> Overall fraction correct; misleading on imbalanced classes.</li>
+              <li><strong>Precision:</strong> <code>TP / (TP + FP)</code> — reliability of positive alerts.</li>
+              <li><strong>Recall:</strong> <code>TP / (TP + FN)</code> — coverage of true positives.</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h3>4. Localhost &amp; CLI Execution</h3>
+            <div class="formula-box">.\.venv\Scripts\python.exe server.py</div>
+            <p>Serves the interactive workbench at <code>http://127.0.0.1:8000</code> and powers the live <strong>Run Python</strong> button via <code>POST /api/run</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Self-Check Quiz -->
+      <section class="section searchable-section no-print" id="knowledge-check" data-keywords="quiz test knowledge check questions">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Section 09 — Verification</div>
+            <h2>Self-Check Quiz</h2>
+            <p class="section-desc">Verify your grasp of core supervised learning concepts. Instant explanations appear on selection.</p>
+          </div>
+          <span class="badge badge-regression" id="quizScoreBadge">Score: 0 / 5</span>
+        </div>
+        <div id="quizContainer"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Chart Lightbox Modal -->
+  <div class="lightbox is-hidden" id="chartLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-card">
+      <div class="lightbox-head">
+        <span id="lightboxTitle">Matplotlib Figure</span>
+        <button class="btn" id="lightboxClose" type="button">Close (Esc)</button>
+      </div>
+      <img id="lightboxImg" src="" alt="Expanded chart preview" />
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/results.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

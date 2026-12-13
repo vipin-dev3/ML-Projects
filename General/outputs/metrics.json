@@ -1,0 +1,82 @@
+{
+  "topic": "General",
+  "status": "verified",
+  "primary_metric": {
+    "label": "5-Fold CV F1 (Leakage-Free)",
+    "value": 0.9137,
+    "unit": "score"
+  },
+  "secondary_metrics": {
+    "Optimal Poly Degree": 2,
+    "Best Test RMSE": 0.9706,
+    "Mixed Pipeline CV Acc": 0.95,
+    "Dummy Balanced Acc": 0.5
+  },
+  "datasets": [
+    "data/housing_regression.csv",
+    "data/loan_classification.csv"
+  ],
+  "split_and_imbalance": {
+    "population_positive_rate": 0.58,
+    "random_split_test_rate": 0.56,
+    "stratified_split_test_rate": 0.584,
+    "dummy_accuracy": 0.584,
+    "dummy_balanced_acc": 0.5,
+    "logistic_accuracy": 0.888,
+    "logistic_balanced_acc": 0.8875,
+    "logistic_f1": 0.9028,
+    "logistic_5fold_cv_f1": 0.9137
+  },
+  "leakage_audit": {
+    "leaked_test_rmse_k": 28.8537,
+    "proper_test_rmse_k": 28.854
+  },
+  "bias_variance_sweep": [
+    {
+      "degree": 1,
+      "train_rmse": 1.5962,
+      "test_rmse": 1.3873
+    },
+    {
+      "degree": 2,
+      "train_rmse": 0.7678,
+      "test_rmse": 0.9706
+    },
+    {
+      "degree": 3,
+      "train_rmse": 0.7677,
+      "test_rmse": 0.9739
+    },
+    {
+      "degree": 4,
+      "train_rmse": 0.7648,
+      "test_rmse": 0.9805
+    },
+    {
+      "degree": 5,
+      "train_rmse": 0.763,
+      "test_rmse": 0.987
+    },
+    {
+      "degree": 6,
+      "train_rmse": 0.763,
+      "test_rmse": 0.9872
+    },
+    {
+      "degree": 7,
+      "train_rmse": 0.7619,
+      "test_rmse": 0.9891
+    },
+    {
+      "degree": 8,
+      "train_rmse": 0.7579,
+      "test_rmse": 0.9793
+    }
+  ],
+  "mixed_pipeline": {
+    "mixed_pipeline_5fold_acc": 0.95
+  },
+  "charts": [
+    "outputs/validation_diagnostics.png"
+  ]
+}

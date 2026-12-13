@@ -1,0 +1,70 @@
+{
+  "topic": "Ensemble",
+  "status": "verified",
+  "primary_metric": {
+    "label": "Best Test Accuracy (Random Forest)",
+    "value": 0.958,
+    "unit": "ratio"
+  },
+  "secondary_metrics": {
+    "Voting ROC-AUC": 0.9962,
+    "GridSearchCV RF F1": 0.9613,
+    "RandomizedSearchCV GB F1": 0.9617,
+    "Heart RF Accuracy": 0.7895
+  },
+  "dataset": "data/heart_risk_patients.csv",
+  "heart_risk_comparison": {
+    "single_tree_acc": 0.7105,
+    "random_forest_acc": 0.7895,
+    "gradient_boosting_acc": 0.9474
+  },
+  "breast_cancer_benchmark": [
+    {
+      "model": "Single Tree",
+      "train_acc": 1.0,
+      "test_acc": 0.9231,
+      "f1": 0.9379,
+      "roc_auc": 0.9234
+    },
+    {
+      "model": "Random Forest",
+      "train_acc": 1.0,
+      "test_acc": 0.958,
+      "f1": 0.967,
+      "roc_auc": 0.9948
+    },
+    {
+      "model": "Gradient Boosting",
+      "train_acc": 1.0,
+      "test_acc": 0.951,
+      "f1": 0.9617,
+      "roc_auc": 0.9918
+    },
+    {
+      "model": "Soft Voting",
+      "train_acc": 0.9953,
+      "test_acc": 0.958,
+      "f1": 0.9674,
+      "roc_auc": 0.9962
+    }
+  ],
+  "tuning": {
+    "grid_search_best_params": {
+      "max_depth": 5,
+      "n_estimators": 80
+    },
+    "grid_search_cv_f1": 0.9665,
+    "grid_search_test_f1": 0.9613,
+    "random_search_best_params": {
+      "n_estimators": 60,
+      "max_depth": 3,
+      "learning_rate": 0.1
+    },
+    "random_search_cv_f1": 0.9593,
+    "random_search_test_f1": 0.9617
+  },
+  "car_regressor_pred_k": 23.14,
+  "charts": [
+    "outputs/ensemble_comparison.png"
+  ]
+}

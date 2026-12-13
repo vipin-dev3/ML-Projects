@@ -1,0 +1,172 @@
+{
+  "topic": "PCA",
+  "status": "verified",
+  "primary_metric": {
+    "label": "2-Component Variance Captured",
+    "value": 0.8768,
+    "unit": "ratio"
+  },
+  "secondary_metrics": {
+    "PC1 Variance": 0.5723,
+    "Components for 80% Var": 2,
+    "Components for 90% Var": 3,
+    "Original Dimensions": 8
+  },
+  "dataset": "data/sensor_diagnostics.csv",
+  "rows": 600,
+  "features": [
+    "vibration_hz",
+    "temperature_c",
+    "pressure_psi",
+    "voltage_v",
+    "current_a",
+    "rotational_speed_rpm",
+    "oil_viscosity_cst",
+    "acoustic_db"
+  ],
+  "spectrum": [
+    {
+      "component": "PC1",
+      "eigenvalue": 4.5858,
+      "explained_variance_ratio": 0.5723,
+      "cumulative_variance_ratio": 0.5723
+    },
+    {
+      "component": "PC2",
+      "eigenvalue": 2.4407,
+      "explained_variance_ratio": 0.3046,
+      "cumulative_variance_ratio": 0.8768
+    },
+    {
+      "component": "PC3",
+      "eigenvalue": 0.4634,
+      "explained_variance_ratio": 0.0578,
+      "cumulative_variance_ratio": 0.9347
+    },
+    {
+      "component": "PC4",
+      "eigenvalue": 0.2241,
+      "explained_variance_ratio": 0.028,
+      "cumulative_variance_ratio": 0.9626
+    },
+    {
+      "component": "PC5",
+      "eigenvalue": 0.1075,
+      "explained_variance_ratio": 0.0134,
+      "cumulative_variance_ratio": 0.9761
+    },
+    {
+      "component": "PC6",
+      "eigenvalue": 0.0821,
+      "explained_variance_ratio": 0.0102,
+      "cumulative_variance_ratio": 0.9863
+    },
+    {
+      "component": "PC7",
+      "eigenvalue": 0.0674,
+      "explained_variance_ratio": 0.0084,
+      "cumulative_variance_ratio": 0.9947
+    },
+    {
+      "component": "PC8",
+      "eigenvalue": 0.0424,
+      "explained_variance_ratio": 0.0053,
+      "cumulative_variance_ratio": 1.0
+    }
+  ],
+  "reconstruction_sweep": [
+    {
+      "components": 1,
+      "cumulative_variance": 0.5723,
+      "reconstruction_mse": 0.4277
+    },
+    {
+      "components": 2,
+      "cumulative_variance": 0.8768,
+      "reconstruction_mse": 0.1232
+    },
+    {
+      "components": 3,
+      "cumulative_variance": 0.9347,
+      "reconstruction_mse": 0.0653
+    },
+    {
+      "components": 4,
+      "cumulative_variance": 0.9626,
+      "reconstruction_mse": 0.0374
+    },
+    {
+      "components": 5,
+      "cumulative_variance": 0.9761,
+      "reconstruction_mse": 0.0239
+    },
+    {
+      "components": 6,
+      "cumulative_variance": 0.9863,
+      "reconstruction_mse": 0.0137
+    },
+    {
+      "components": 7,
+      "cumulative_variance": 0.9947,
+      "reconstruction_mse": 0.0053
+    },
+    {
+      "components": 8,
+      "cumulative_variance": 1.0,
+      "reconstruction_mse": 0.0
+    }
+  ],
+  "top_loadings": [
+    {
+      "feature": "rotational_speed_rpm",
+      "pc1_loading": 0.2527,
+      "pc2_loading": 0.5255,
+      "norm": 0.5831
+    },
+    {
+      "feature": "pressure_psi",
+      "pc1_loading": 0.2747,
+      "pc2_loading": 0.4974,
+      "norm": 0.5682
+    },
+    {
+      "feature": "vibration_hz",
+      "pc1_loading": 0.2753,
+      "pc2_loading": -0.4908,
+      "norm": 0.5627
+    },
+    {
+      "feature": "acoustic_db",
+      "pc1_loading": 0.3523,
+      "pc2_loading": -0.3822,
+      "norm": 0.5198
+    },
+    {
+      "feature": "temperature_c",
+      "pc1_loading": 0.4466,
+      "pc2_loading": 0.0403,
+      "norm": 0.4484
+    },
+    {
+      "feature": "current_a",
+      "pc1_loading": 0.4414,
+      "pc2_loading": 0.0414,
+      "norm": 0.4434
+    },
+    {
+      "feature": "oil_viscosity_cst",
+      "pc1_loading": -0.4128,
+      "pc2_loading": -0.1153,
+      "norm": 0.4286
+    },
+    {
+      "feature": "voltage_v",
+      "pc1_loading": -0.3099,
+      "pc2_loading": 0.2697,
+      "norm": 0.4108
+    }
+  ],
+  "charts": [
+    "outputs/pca_scree_biplot.png"
+  ]
+}

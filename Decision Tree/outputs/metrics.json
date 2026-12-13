@@ -1,0 +1,88 @@
+{
+  "topic": "Decision Tree",
+  "status": "verified",
+  "primary_metric": {
+    "label": "Classifier Test Accuracy",
+    "value": 0.9667,
+    "unit": "ratio"
+  },
+  "secondary_metrics": {
+    "F1-Score": 0.9655,
+    "Max Depth": 3,
+    "Regressor Train R\u00b2": 0.9414,
+    "1700 sqft Pred ($k)": 306.7
+  },
+  "dataset": "data/loan_approval.csv",
+  "rows": 120,
+  "rules_text": "|--- Credit_Score <= 670.00\n|   |--- class: 0\n|--- Credit_Score >  670.00\n|   |--- Annual_Income_k <= 45.50\n|   |   |--- Existing_Debt <= 0.50\n|   |   |   |--- class: 1\n|   |   |--- Existing_Debt >  0.50\n|   |   |   |--- class: 0\n|   |--- Annual_Income_k >  45.50\n|   |   |--- class: 1\n",
+  "depth_sweep": [
+    {
+      "max_depth": 1,
+      "train_acc": 0.9111,
+      "test_acc": 0.9667
+    },
+    {
+      "max_depth": 2,
+      "train_acc": 0.9667,
+      "test_acc": 0.9333
+    },
+    {
+      "max_depth": 3,
+      "train_acc": 0.9778,
+      "test_acc": 0.9667
+    },
+    {
+      "max_depth": 4,
+      "train_acc": 1.0,
+      "test_acc": 1.0
+    },
+    {
+      "max_depth": 5,
+      "train_acc": 1.0,
+      "test_acc": 1.0
+    },
+    {
+      "max_depth": 6,
+      "train_acc": 1.0,
+      "test_acc": 1.0
+    },
+    {
+      "max_depth": 7,
+      "train_acc": 1.0,
+      "test_acc": 1.0
+    },
+    {
+      "max_depth": 8,
+      "train_acc": 1.0,
+      "test_acc": 1.0
+    },
+    {
+      "max_depth": 9,
+      "train_acc": 1.0,
+      "test_acc": 1.0
+    },
+    {
+      "max_depth": 10,
+      "train_acc": 1.0,
+      "test_acc": 1.0
+    }
+  ],
+  "feature_importances": [
+    {
+      "feature": "Credit_Score",
+      "importance": 0.7391
+    },
+    {
+      "feature": "Annual_Income_k",
+      "importance": 0.2147
+    },
+    {
+      "feature": "Existing_Debt",
+      "importance": 0.0462
+    }
+  ],
+  "charts": [
+    "outputs/decision_tree_structure.png",
+    "outputs/decision_tree_depth_sweep.png"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "topic": "Linear Regression",
+  "status": "verified",
+  "primary_metric": {
+    "label": "Test R\u00b2 (Housing OLS)",
+    "value": 0.893,
+    "unit": "score"
+  },
+  "secondary_metrics": {
+    "Test RMSE ($k)": 28.849,
+    "Test MAE ($k)": 22.902,
+    "5-Fold CV R\u00b2": 0.9125,
+    "1D Exam R\u00b2": 0.9695
+  },
+  "simple_1d_demo": {
+    "slope": 7.2667,
+    "intercept": 24.7472,
+    "sample_prediction_6_5h": 71.98,
+    "mae": 2.392,
+    "rmse": 2.857,
+    "r2": 0.9695
+  },
+  "housing_regression": {
+    "dataset": "data/housing_regression.csv",
+    "rows": 500,
+    "features": [
+      "square_feet",
+      "bedrooms",
+      "bathrooms",
+      "distance_miles",
+      "school_rating",
+      "age_years"
+    ],
+    "target": "price_thousands",
+    "train_rows": 400,
+    "test_rows": 100,
+    "intercept_raw": 66.585,
+    "models": {
+      "ols": {
+        "r2": 0.893,
+        "adjusted_r2": 0.8861,
+        "rmse_k": 28.849,
+        "mae_k": 22.902,
+        "cv_r2_mean": 0.9125,
+        "cv_r2_std": 0.0176
+      },
+      "ridge_alpha_1": {
+        "r2": 0.893,
+        "adjusted_r2": 0.8861,
+        "rmse_k": 28.854,
+        "mae_k": 22.9,
+        "cv_r2_mean": 0.9126,
+        "cv_r2_std": 0.0175
+      },
+      "lasso_alpha_1": {
+        "r2": 0.8927,
+        "adjusted_r2": 0.8857,
+        "rmse_k": 28.901,
+        "mae_k": 22.751,
+        "cv_r2_mean": 0.9118,
+        "cv_r2_std": 0.0169
+      }
+    },
+    "coefficients": [
+      {
+        "feature": "square_feet",
+        "raw_coefficient": 0.1354,
+        "standardized_beta": 66.3647
+      },
+      {
+        "feature": "distance_miles",
+        "raw_coefficient": -4.9173,
+        "standardized_beta": -34.5568
+      },
+      {
+        "feature": "school_rating",
+        "raw_coefficient": 11.5855,
+        "standardized_beta": 26.6311
+      },
+      {
+        "feature": "bedrooms",
+        "raw_coefficient": 19.3958,
+        "standardized_beta": 17.3887
+      },
+      {
+        "feature": "bathrooms",
+        "raw_coefficient": 19.7867,
+        "standardized_beta": 14.5891
+      },
+      {
+        "feature": "age_years",
+        "raw_coefficient": -1.0999,
+        "standardized_beta": -14.4457
+      }
+    ],
+    "best_ridge_alpha": 0.01,
+    "best_ridge_r2": 0.893
+  },
+  "charts": [
+    "outputs/linear_regression_fit.png",
+    "outputs/regularization_sweep.png"
+  ]
+}

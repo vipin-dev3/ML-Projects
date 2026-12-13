@@ -1,0 +1,137 @@
+{
+  "topic": "K-Means Clustering",
+  "status": "verified",
+  "primary_metric": {
+    "label": "Silhouette Score (Scaled K=4)",
+    "value": 0.6342,
+    "unit": "score"
+  },
+  "secondary_metrics": {
+    "Unscaled Silhouette (K=4)": 0.6488,
+    "Davies-Bouldin Index": 0.5406,
+    "Calinski-Harabasz": 1271.5,
+    "Peak Silhouette K": 4
+  },
+  "dataset": "data/customer_segmentation.csv",
+  "rows": 600,
+  "features": [
+    "annual_income_k",
+    "spending_score_1_100",
+    "purchase_frequency_monthly",
+    "avg_order_value_usd",
+    "return_rate_pct",
+    "tenure_months",
+    "loyalty_points_k"
+  ],
+  "k_sweep": [
+    {
+      "k": 2,
+      "inertia": 2416.89,
+      "silhouette": 0.4274,
+      "davies_bouldin": 1.1378
+    },
+    {
+      "k": 3,
+      "inertia": 1354.79,
+      "silhouette": 0.5195,
+      "davies_bouldin": 0.7225
+    },
+    {
+      "k": 4,
+      "inertia": 567.55,
+      "silhouette": 0.6342,
+      "davies_bouldin": 0.5406
+    },
+    {
+      "k": 5,
+      "inertia": 527.8,
+      "silhouette": 0.5339,
+      "davies_bouldin": 1.0854
+    },
+    {
+      "k": 6,
+      "inertia": 496.02,
+      "silhouette": 0.4222,
+      "davies_bouldin": 1.4226
+    },
+    {
+      "k": 7,
+      "inertia": 464.43,
+      "silhouette": 0.313,
+      "davies_bouldin": 1.6194
+    },
+    {
+      "k": 8,
+      "inertia": 450.63,
+      "silhouette": 0.3003,
+      "davies_bouldin": 1.6671
+    },
+    {
+      "k": 9,
+      "inertia": 419.62,
+      "silhouette": 0.1922,
+      "davies_bouldin": 1.7125
+    }
+  ],
+  "cluster_profiles": [
+    {
+      "cluster": "Cluster 0",
+      "count": 150,
+      "share_pct": 25.0,
+      "centroid": {
+        "annual_income_k": 55.03,
+        "spending_score_1_100": 87.8,
+        "purchase_frequency_monthly": 18.29,
+        "avg_order_value_usd": 110.12,
+        "return_rate_pct": 26.33,
+        "tenure_months": 15.84,
+        "loyalty_points_k": 5.08
+      }
+    },
+    {
+      "cluster": "Cluster 1",
+      "count": 150,
+      "share_pct": 25.0,
+      "centroid": {
+        "annual_income_k": 105.83,
+        "spending_score_1_100": 82.12,
+        "purchase_frequency_monthly": 14.42,
+        "avg_order_value_usd": 210.37,
+        "return_rate_pct": 6.17,
+        "tenure_months": 37.81,
+        "loyalty_points_k": 9.45
+      }
+    },
+    {
+      "cluster": "Cluster 2",
+      "count": 150,
+      "share_pct": 25.0,
+      "centroid": {
+        "annual_income_k": 31.44,
+        "spending_score_1_100": 25.58,
+        "purchase_frequency_monthly": 3.08,
+        "avg_order_value_usd": 43.83,
+        "return_rate_pct": 11.86,
+        "tenure_months": 15.2,
+        "loyalty_points_k": 1.88
+      }
+    },
+    {
+      "cluster": "Cluster 3",
+      "count": 150,
+      "share_pct": 25.0,
+      "centroid": {
+        "annual_income_k": 114.9,
+        "spending_score_1_100": 22.52,
+        "purchase_frequency_monthly": 4.06,
+        "avg_order_value_usd": 95.53,
+        "return_rate_pct": 7.46,
+        "tenure_months": 44.9,
+        "loyalty_points_k": 3.95
+      }
+    }
+  ],
+  "charts": [
+    "outputs/kmeans_elbow_clusters.png"
+  ]
+}
