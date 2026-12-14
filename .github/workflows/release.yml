@@ -30,8 +30,8 @@ jobs:
 
       - name: Verify lint and tests
         run: |
-          ruff check .
-          pytest
+          python -m ruff check .
+          python -m pytest
           python scripts/build_manifest.py
 
       - name: Set up Node.js

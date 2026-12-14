@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-14
+
+### Fixed
+- Added `pythonpath = ["."]` in `pyproject.toml` and invoked `python -m ruff` / `python -m pytest` in CI and release workflows so standalone `pytest` resolves `scripts/` cleanly across all OSes.
+- Removed unused `cache: pip` from the `ui-build` job in `.github/workflows/ci.yml` since `scripts/build_manifest.py` uses Python's standard library only.
+
 ## [0.1.0] - 2026-12-14
 
 ### Added

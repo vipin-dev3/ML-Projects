@@ -1,6 +1,6 @@
 [project]
 name = "ml-projects"
-version = "0.1.0"
+version = "0.1.1"
 description = "Self-contained Machine Learning topic repository with verified Scikit-Learn pipelines, study guides, and a Neo-Swiss React showcase UI."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -45,6 +45,7 @@ ignore = [
 ]
 
 [tool.pytest.ini_options]
+pythonpath = ["."]
 testpaths = ["tests"]
 addopts = "-v --tb=short"
 

@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/vipin-dev3/ML-Projects/actions/workflows/ci.yml/badge.svg)](https://github.com/vipin-dev3/ML-Projects/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f766e?style=flat-square)](./LICENSE)
-![Version](https://img.shields.io/badge/version-v0.1.0-b45309?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.1.1-b45309?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3.12%20|%203.13%20|%203.14-111827?style=flat-square)
 ![React](https://img.shields.io/badge/UI-React%2018%20%2B%20Vite%206-111827?style=flat-square)
 
