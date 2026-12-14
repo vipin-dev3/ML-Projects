@@ -21,6 +21,7 @@ MPL_DIR.mkdir(parents=True, exist_ok=True)
 os.environ.setdefault("MPLCONFIGDIR", str(MPL_DIR))
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -125,7 +126,7 @@ def run_multivariate_housing() -> dict:
     raw_intercept = float(reg.intercept_ - np.sum(raw_coefs * scaler.mean_))
 
     coefficients = []
-    for feat, std_b, raw_b in zip(feature_cols, reg.coef_, raw_coefs):
+    for feat, std_b, raw_b in zip(feature_cols, reg.coef_, raw_coefs, strict=True):
         coefficients.append(
             {
                 "feature": feat,

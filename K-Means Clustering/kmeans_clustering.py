@@ -21,9 +21,9 @@ MPL_DIR.mkdir(parents=True, exist_ok=True)
 os.environ.setdefault("MPLCONFIGDIR", str(MPL_DIR))
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.metrics import calinski_harabasz_score, davies_bouldin_score, silhouette_score
@@ -91,7 +91,7 @@ def main() -> None:
     profiles = []
     for cid in range(4):
         count = int((km_scaled.labels_ == cid).sum())
-        c_dict = {feat: round(float(val), 2) for feat, val in zip(features, centroids_orig[cid])}
+        c_dict = {feat: round(float(val), 2) for feat, val in zip(features, centroids_orig[cid], strict=True)}
         profiles.append(
             {
                 "cluster": f"Cluster {cid}",

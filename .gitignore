@@ -5,7 +5,12 @@ __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+.ruff_cache/
 .mplconfig/
+.coverage
+htmlcov/
+coverage.xml
+.env
 
 # Node & Frontend Build Artifacts
 ui/node_modules/

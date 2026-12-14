@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest==9.2.0         # Automated test runner for topic pipelines and manifest builder
+pytest-cov==7.1.0     # Line/branch coverage reporting for Python modules
+ruff==0.17.7          # Fast Python linter, import sorter, and static analyzer
+pip-audit==2.10.1     # Vulnerability scanner against PyPA advisory database

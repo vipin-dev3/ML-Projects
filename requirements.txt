@@ -1,0 +1,6 @@
+# Core ML & visualization runtime dependencies (pinned to verified environment)
+numpy==2.5.5          # Vectorized linear algebra, random generators, and array transforms
+pandas==3.1.2         # Tabular CSV loading, summary statistics, and feature DataFrames
+scikit-learn==1.10.0  # Supervised/unsupervised estimators, pipelines, CV, and metrics
+matplotlib==3.11.2    # Static light-mode evaluation figures saved under outputs/*.png
+seaborn==0.13.2       # Statistical plotting helpers used across notebooks and studios

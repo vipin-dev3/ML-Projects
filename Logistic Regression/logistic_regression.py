@@ -21,6 +21,7 @@ MPL_DIR.mkdir(parents=True, exist_ok=True)
 os.environ.setdefault("MPLCONFIGDIR", str(MPL_DIR))
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -144,7 +145,7 @@ def run_loan_default_classification() -> dict:
     # Odds Ratios (standardized 1-SD shift)
     clf_step = pipe.named_steps["clf"]
     odds_ratios = []
-    for feat, beta in zip(feature_cols, clf_step.coef_[0]):
+    for feat, beta in zip(feature_cols, clf_step.coef_[0], strict=True):
         odds_ratios.append(
             {
                 "feature": feat,

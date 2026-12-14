@@ -21,6 +21,7 @@ MPL_DIR.mkdir(parents=True, exist_ok=True)
 os.environ.setdefault("MPLCONFIGDIR", str(MPL_DIR))
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -171,7 +172,7 @@ def main() -> None:
         "depth_sweep": depth_sweep,
         "feature_importances": [
             {"feature": f, "importance": round(float(v), 4)}
-            for f, v in zip(feature_cols, tree_clf.feature_importances_)
+            for f, v in zip(feature_cols, tree_clf.feature_importances_, strict=True)
         ],
         "charts": [
             "outputs/decision_tree_structure.png",
